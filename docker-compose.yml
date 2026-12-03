@@ -1,0 +1,37 @@
+# Lokal UND auf dem Server identisch.
+#   lokal:   make docker            -> http://localhost:8080
+#   Server:  wird vom post-receive-Hook bei jedem "git push" gestartet.
+#
+# Port anpassen (z. B. weil 8080 auf dem Server schon belegt ist):
+#   Datei .env neben dieser Datei (Server: /srv/schule/.env) mit  SCHULE_PORT=8081
+name: schule
+
+services:
+  web:
+    build: .
+    image: schule-web
+    restart: unless-stopped
+    ports:
+      # Nur auf localhost – erreichbar von außen ausschließlich über den Reverse Proxy
+      - "127.0.0.1:${SCHULE_PORT:-8080}:8080"
+    environment:
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+    # Härtung: schreibgeschütztes Dateisystem, keine Linux-Capabilities, keine Rechteausweitung
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

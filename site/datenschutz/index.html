@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutz – {{SCHULNAME}}</title>
+  <meta name="angebot:anzeigen" content="nein">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="farbe-blau">
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf kopf--unterseite">
+    <a class="zurueck" href="/"><span aria-hidden="true">←</span> Zur Startseite</a>
+    <h1>Datenschutz</h1>
+  </header>
+
+  <main id="inhalt" class="inhalt">
+    <!--
+      VORLAGE – bitte vom/von der Datenschutzbeauftragten der Schule bzw. des
+      Schulträgers prüfen lassen. Keine Rechtsberatung. Die technischen Angaben
+      unten setzen voraus, dass der Reverse Proxy wie in
+      deploy/nginx/reverse-proxy-beispiel.conf protokolliert (IP gekürzt, 14 Tage).
+      Der Container selbst speichert keine IP-Adressen.
+    -->
+    <section class="box">
+      <h2>Verantwortliche Stelle</h2>
+      <p>{{SCHULNAME}}, [Anschrift], [E-Mail]</p>
+      <p>Datenschutzbeauftragte/r: [Name, Kontakt]</p>
+    </section>
+
+    <section class="box">
+      <h2>Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Diese Webseite verwendet <strong>keine Cookies</strong>.</li>
+        <li>Es gibt <strong>kein Tracking</strong> und keine Statistik-Dienste.</li>
+        <li>Es werden <strong>keine Inhalte von fremden Servern</strong> geladen
+          (keine externen Schriftarten, Videos oder Karten).</li>
+        <li>Es gibt keine Formulare. Wir erheben keine Daten, die Sie eingeben.</li>
+        <li>Einige Lernspiele (z. B. der Kopfrechenfuchs) merken sich Einstellungen
+          wie die Klassenstufe <strong>nur lokal in Ihrem Browser</strong> (localStorage)
+          und speichern sich für die Nutzung ohne Internet zwischen. Diese Daten
+          verlassen Ihr Gerät nicht und können über die Browser-Einstellungen
+          gelöscht werden.</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2>Server-Protokolle</h2>
+      <p>Bei jedem Aufruf speichert der Webserver aus technischen Gründen und
+        zur Abwehr von Angriffen: Datum und Uhrzeit, aufgerufene Adresse,
+        Statuscode, übertragene Datenmenge und den Browsertyp. Die IP-Adresse wird
+        dabei <strong>gekürzt</strong> gespeichert (die letzte Stelle wird entfernt).
+        Ein Rückschluss auf Personen ist dadurch nicht möglich.</p>
+      <p>Die Protokolle werden nach <strong>14 Tagen</strong> automatisch gelöscht.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO in Verbindung mit dem
+        jeweiligen Landesschulgesetz.</p>
+    </section>
+
+    <section class="box">
+      <h2>Hosting</h2>
+      <p>Die Webseite wird betrieben auf einem Server von [Anbieter, Standort]. </p>
+    </section>
+
+    <section class="box">
+      <h2>Ihre Rechte</h2>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und
+        Einschränkung der Verarbeitung sowie ein Beschwerderecht bei der
+        zuständigen Aufsichtsbehörde: [Landesdatenschutzbehörde].</p>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

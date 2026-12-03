@@ -1,0 +1,46 @@
+#!/bin/sh
+# ---------------------------------------------------------------------------
+# Server-Hook: Bei jedem "git push" auf main wird das Docker-Image neu gebaut
+# und der Container mit der neuen Version gestartet.
+#
+# Installation auf dem Server (einmalig, siehe README):
+#   cp post-receive /srv/git/schule.git/hooks/post-receive
+#   chmod +x /srv/git/schule.git/hooks/post-receive
+#
+# Schlägt der Build fehl, läuft die bisherige Version unverändert weiter.
+# ---------------------------------------------------------------------------
+set -eu
+
+BRANCH="main"
+ENV_DATEI="${ENV_DATEI:-/srv/schule/.env}"   # optional, z. B. SCHULE_PORT=8081
+
+umask 022
+NULL="0000000000000000000000000000000000000000"
+
+while read -r alt neu ref; do
+    [ "$ref" = "refs/heads/$BRANCH" ] || continue
+    [ "$neu" = "$NULL" ] && continue   # Branch gelöscht -> nichts tun
+
+    kurz=$(git rev-parse --short "$neu")
+    quelle=$(mktemp -d)
+    trap 'rm -rf "$quelle"' EXIT INT TERM
+
+    echo "==> Exportiere $kurz"
+    git archive "$neu" | tar -x -C "$quelle"
+    if [ -f "$ENV_DATEI" ]; then cp "$ENV_DATEI" "$quelle/.env"; fi
+
+    (
+        cd "$quelle"
+        echo "==> Baue Image"
+        docker compose build --pull
+        echo "==> Starte neue Version"
+        docker compose up -d --remove-orphans --wait
+    )
+
+    echo "==> Räume alte Images auf"
+    docker image prune -f --filter "label=de.schule.projekt=schule" >/dev/null
+
+    rm -rf "$quelle"
+    trap - EXIT INT TERM
+    echo "==> Fertig. Online: $kurz"
+done

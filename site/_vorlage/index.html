@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  VORLAGE FÜR EIN NEUES ANGEBOT
+  =============================
+  1. Diesen Ordner kopieren:   make neu NAME=kunst
+     (oder von Hand: site/_vorlage  ->  site/kunst)
+     Ordnername: nur Kleinbuchstaben, Ziffern und "-", keine Umlaute (ue statt ü).
+  2. Die <meta name="angebot:..."> Zeilen unten anpassen.
+     Daraus entsteht automatisch die Kachel auf der Startseite.
+  3. Inhalt im <main> schreiben. Bilder/PDFs in denselben Ordner legen
+     und relativ verlinken, z. B. <img src="baum.jpg" alt="Ein Apfelbaum">.
+  4. Lokal ansehen:  make serve   ->   http://localhost:8000
+  5. Veröffentlichen: git add . && git commit -m "Kunst hinzugefügt" && git push
+
+  Wichtig: Keine Dateien von fremden Servern einbinden (YouTube, Google Fonts,
+  CDNs ...). Das ist datenschutzrechtlich problematisch und wird vom Server
+  ohnehin blockiert. Keine Fotos von Kindern ohne schriftliche Einwilligung!
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neues Angebot – {{SCHULNAME}}</title>
+
+  <!-- ===== Angaben für die Kachel auf der Startseite ===== -->
+  <meta name="angebot:titel"        content="Neues Angebot">
+  <meta name="angebot:beschreibung" content="Ein kurzer Satz, worum es geht">
+  <meta name="angebot:symbol"       content="⭐">
+  <!-- Farben: blau gruen orange lila rot tuerkis pink gelb -->
+  <meta name="angebot:farbe"        content="lila">
+  <!-- Kleinere Zahl = weiter vorne auf der Startseite -->
+  <meta name="angebot:reihenfolge"  content="100">
+  <!-- Auf "nein" setzen, um die Seite (noch) nicht auf der Startseite zu zeigen -->
+  <meta name="angebot:anzeigen"     content="ja">
+  <!-- ===================================================== -->
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<!-- Gleiche Farbe wie oben bei angebot:farbe eintragen -->
+<body class="farbe-lila">
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf kopf--unterseite">
+    <a class="zurueck" href="/"><span aria-hidden="true">←</span> Zur Startseite</a>
+    <h1><span aria-hidden="true">⭐</span> Neues Angebot</h1>
+  </header>
+
+  <main id="inhalt" class="inhalt">
+    <section class="box">
+      <h2><span aria-hidden="true">📌</span> Überschrift</h2>
+      <p>Hier steht der Text.</p>
+
+      <details>
+        <summary>Lösung anzeigen</summary>
+        <p>Aufklappbare Lösung – funktioniert ganz ohne JavaScript.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>

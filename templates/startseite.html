@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SCHULNAME}}</title>
+  <meta name="description" content="Lernangebote der {{SCHULNAME}}: {{UNTERTITEL}}">
+  <meta name="theme-color" content="#ffd166">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="startseite">
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf__sonne" aria-hidden="true">☀️</div>
+    <h1>{{SCHULNAME}}</h1>
+    <p class="kopf__untertitel">{{UNTERTITEL}}</p>
+  </header>
+
+  <main id="inhalt">
+    <h2 class="frage">Was möchtest du heute entdecken?</h2>
+  {{ANGEBOTE}}
+  </main>
+
+  <footer class="fuss">
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
+    <p>Stand: {{STAND}}</p>
+  </footer>
+</body>
+</html>

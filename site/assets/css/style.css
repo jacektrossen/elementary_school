@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Gemeinsames Design für alle Seiten.
+   Farben: Klasse "farbe-<name>" am <body> (Unterseite) bzw. an der Karte.
+   Erlaubte Namen: blau gruen orange lila rot tuerkis pink gelb
+   Alle Akzentfarben haben mind. 4,5:1 Kontrast zu Weiß (WCAG AA).
+   ========================================================================== */
+
+:root {
+  --hintergrund: #fff8ec;
+  --text: #2b2a33;
+  --text-leise: #55535f;
+  --weiss: #ffffff;
+  --rund: 1.5rem;
+  --schatten: 0 .25rem 0 rgb(0 0 0 / .06), 0 .75rem 1.75rem rgb(60 40 0 / .10);
+  --schrift: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --akzent: #1f5fcc;
+  --akzent-hell: #e3edff;
+}
+
+.farbe-blau    { --akzent: #1f5fcc; --akzent-hell: #e3edff; }
+.farbe-gruen   { --akzent: #157a3a; --akzent-hell: #dcf5e4; }
+.farbe-orange  { --akzent: #b2490a; --akzent-hell: #ffe8d6; }
+.farbe-lila    { --akzent: #7136c4; --akzent-hell: #efe4ff; }
+.farbe-rot     { --akzent: #c2272d; --akzent-hell: #ffe2e2; }
+.farbe-tuerkis { --akzent: #0d7068; --akzent-hell: #d6f5f1; }
+.farbe-pink    { --akzent: #b8175a; --akzent-hell: #ffe0ee; }
+.farbe-gelb    { --akzent: #865c00; --akzent-hell: #fff1c2; }
+
+/* ---------- Grundlagen ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--schrift);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--hintergrund);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(255 183 3 / .18) 2px, transparent 0);
+  background-size: 2rem 2rem;
+}
+
+main { flex: 1; width: 100%; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+
+img, svg, video { max-width: 100%; height: auto; }
+
+a { color: var(--akzent); text-underline-offset: .2em; }
+
+:focus-visible {
+  outline: .25rem solid var(--text);
+  outline-offset: .25rem;
+  border-radius: .5rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  padding: .75rem 1.25rem;
+  background: var(--text);
+  color: var(--weiss);
+  border-radius: .75rem;
+  z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Kopf der Startseite ---------- */
+
+.kopf {
+  text-align: center;
+  padding: clamp(2rem, 6vw, 4rem) 1.25rem 1.5rem;
+}
+.kopf__sonne {
+  font-size: clamp(3.5rem, 10vw, 5.5rem);
+  line-height: 1;
+  margin-bottom: .5rem;
+  animation: drehen 30s linear infinite;
+  display: inline-block;
+}
+.kopf h1 {
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+.kopf__untertitel {
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  color: var(--text-leise);
+  margin: .5rem 0 0;
+}
+
+.frage {
+  text-align: center;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  margin: 1rem 1.25rem 1.75rem;
+}
+
+/* ---------- Kacheln der Angebote ---------- */
+
+.raster {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(1rem, 3vw, 1.75rem);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+.raster > li { display: flex; }
+
+.karte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: 2rem 1.5rem 1.75rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--weiss);
+  border: .3rem solid var(--akzent-hell);
+  border-radius: var(--rund);
+  box-shadow: var(--schatten);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.karte:hover,
+.karte:focus-visible {
+  transform: translateY(-.4rem) rotate(-1deg);
+  border-color: var(--akzent);
+  box-shadow: 0 .4rem 0 var(--akzent-hell), 0 1rem 2rem rgb(60 40 0 / .14);
+}
+.karte:active { transform: translateY(-.1rem) scale(.98); }
+
+.karte__symbol {
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  font-size: 3.75rem;
+  line-height: 1;
+  border-radius: 50%;
+  background: var(--akzent-hell);
+  margin-bottom: .5rem;
+  transition: transform .25s ease;
+}
+.karte:hover .karte__symbol,
+.karte:focus-visible .karte__symbol { transform: scale(1.1) rotate(6deg); }
+
+.karte__titel {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--akzent);
+}
+.karte__text { color: var(--text-leise); font-size: 1.05rem; }
+
+.leer { text-align: center; font-size: 1.4rem; }
+.mitte { display: flex; justify-content: center; }
+.box .raster { padding: 0; margin: 0; }
+
+/* ---------- Unterseiten ---------- */
+
+.kopf--unterseite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: var(--akzent-hell);
+  border-bottom: .3rem solid var(--akzent);
+  padding: 1.25rem 1.25rem 2rem;
+}
+.kopf--unterseite h1 {
+  color: var(--akzent);
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+
+.zurueck {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 3rem;
+  padding: .5rem 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--weiss);
+  background: var(--akzent);
+  border-radius: 999px;
+  box-shadow: 0 .2rem 0 rgb(0 0 0 / .15);
+}
+.zurueck:hover { filter: brightness(1.1); }
+
+.inhalt {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.box {
+  background: var(--weiss);
+  border: .25rem solid var(--akzent-hell);
+  border-radius: var(--rund);
+  box-shadow: var(--schatten);
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem);
+  margin-bottom: 1.75rem;
+}
+.box > h2 {
+  color: var(--akzent);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+.box > :last-child { margin-bottom: 0; }
+
+.box ul { padding-left: 1.25rem; }
+.box li + li { margin-top: .35rem; }
+
+details {
+  background: var(--akzent-hell);
+  border-radius: 1rem;
+  padding: .75rem 1.1rem;
+  margin: .75rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 2rem;
+}
+details[open] summary { margin-bottom: .4rem; }
+
+.gross { font-size: 1.6rem; font-weight: 800; letter-spacing: .05em; }
+
+/* ---------- Fuß ---------- */
+
+.fuss {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--text-leise);
+  padding: 1.5rem 1.25rem 2rem;
+}
+.fuss nav { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.fuss a { color: var(--text-leise); }
+.fuss p { margin: .5rem 0 0; }
+
+/* ---------- Barrierefreiheit ---------- */
+
+@keyframes drehen { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .karte, .box, .zurueck { border: 2px solid CanvasText; }
+}
+
+@media print {
+  body { background: none; }
+  .zurueck, .skip-link, .fuss nav { display: none; }
+  .box { box-shadow: none; break-inside: avoid; }
+  details > *:not(summary) { display: block; }
+}

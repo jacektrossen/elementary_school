@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum – {{SCHULNAME}}</title>
+  <!-- Nicht als Kachel auf der Startseite anzeigen (ist unten verlinkt) -->
+  <meta name="angebot:anzeigen" content="nein">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="farbe-blau">
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf kopf--unterseite">
+    <a class="zurueck" href="/"><span aria-hidden="true">←</span> Zur Startseite</a>
+    <h1>Impressum</h1>
+  </header>
+
+  <main id="inhalt" class="inhalt">
+    <!--
+      VORLAGE – bitte mit Schulleitung / Schulträger abstimmen und vollständig ausfüllen.
+      Rechtsgrundlage u. a. § 5 DDG und § 18 MStV. Keine Rechtsberatung.
+    -->
+    <section class="box">
+      <h2>Angaben zum Anbieter</h2>
+      <p>
+        {{SCHULNAME}}<br>
+        [Straße Hausnummer]<br>
+        [PLZ Ort]
+      </p>
+      <p>
+        Telefon: [Telefonnummer]<br>
+        E-Mail: [E-Mail-Adresse]
+      </p>
+      <p>Vertreten durch die Schulleitung: [Name]</p>
+      <p>Schulträger: [Name und Anschrift des Schulträgers]</p>
+    </section>
+
+    <section class="box">
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>[Name, Anschrift wie oben]</p>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
